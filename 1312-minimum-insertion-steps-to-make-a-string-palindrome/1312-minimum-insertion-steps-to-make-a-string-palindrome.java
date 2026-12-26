@@ -1,3 +1,5 @@
+// find the longest palindromic substrung now the remaing character should be copied to make 
+// to make whole string palindromic eg abfcba longest lapndromic is ab now to make rest palindroic i need one more d and c
 class Solution {
     int helper(int i ,int j,String s,int[][] dp){
         if(i<0 || j==s.length()){
