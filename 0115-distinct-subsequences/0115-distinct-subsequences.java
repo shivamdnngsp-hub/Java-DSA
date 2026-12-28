@@ -27,7 +27,7 @@ class Solution {
 
         for (int j = 1; j <= t.length(); j++) {
             dp[0][j] = 0;
-        }
+        }// why j =1 as if j == 0; dp[anything][0] should be one that has alredy be set by first loop
         for (int i = 1; i <= s.length(); i++) {
             for (int j = 1; j <= t.length(); j++) {
                 int pick = 0;
