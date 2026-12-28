@@ -28,31 +28,26 @@
 // i wil do 4 delete(i+1);
 
 class Solution {
-    int helper(String w1, String w2, int i, int j, int[][] dp) {
-        if (i < 0) {
-            return j + 1;
-        }
-        if (j < 0) {
-            return i + 1;
-        }
-        if (dp[i][j] != -1) {
-            return dp[i][j];
-        }
-        int matched = Integer.MAX_VALUE;
-        if (w1.charAt(i) == w2.charAt(j)) {
-            matched = helper(w1, w2, i - 1, j - 1, dp);
-        }
-        int replace = 1 + helper(w1, w2, i - 1, j - 1, dp);
-        int insert = 1 + helper(w1, w2, i, j - 1, dp);
-        int delete = 1 + helper(w1, w2, i - 1, j, dp);
-        return dp[i][j] = Math.min(matched, Math.min(replace, Math.min(insert, delete)));
-    }
-
     public int minDistance(String w1, String w2) {
-        int[][] dp = new int[w1.length()][w2.length()];
-        for (int[] x : dp) {
-            Arrays.fill(x, -1);
+        int[][] dp = new int[w1.length()+1][w2.length()+1];
+        for (int i = 0; i <= w1.length(); i++) {
+            dp[i][0] = i;
         }
-        return helper(w1, w2, w1.length() - 1, w2.length() - 1, dp);
+        for (int i = 0; i <= w2.length(); i++) {
+            dp[0][i] = i;
+        }
+        for (int i = 1; i <= w1.length(); i++) {
+            for (int j = 1; j <= w2.length(); j++) {
+                int matched = Integer.MAX_VALUE;
+                if (w1.charAt(i-1) == w2.charAt(j-1)) {
+                    matched = dp[i-1][j-1];
+                }
+                int replace = 1 + dp[i-1][j-1];
+                int insert = 1 + dp[i][j-1];
+                int delete = 1 + dp[i-1][j];
+                dp[i][j] = Math.min(matched, Math.min(replace, Math.min(insert, delete)));
+            }
+        }
+        return dp[w1.length()][w2.length()];
     }
 }
