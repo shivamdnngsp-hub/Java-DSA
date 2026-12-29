@@ -50,37 +50,35 @@
 // they cannot be same so return false
 
 class Solution {
-    boolean helper(int i,int j,String s,String p,Boolean[][] dp){
-        if(i<0){
-            while(j>=0){
-                if(p.charAt(j) != '*'){
-                    return false;
+    
+    public boolean isMatch(String s, String p) {
+        boolean[][] dp = new boolean[s.length() + 1][p.length() + 1];
+        dp[0][0] = true;
+        // for(int i = 1;i<=s.length();i++){
+        //     dp[i][0] = false;
+        // } java alredy has false;
+        for (int j = 1; j <= p.length(); j++) {
+            dp[0][j] = true;
+            for (int k = 1; k <= j; k++) {
+                if (p.charAt(k - 1) != '*') {
+                    dp[0][j] = false;
+                    break;
                 }
-                j--;
             }
-            return true;
-        }
-        if(j<0){
-           return false;
-        }
-        
-        if(dp[i][j] != null){
-            return dp[i][j];
         }
 
-        if(s.charAt(i) == p.charAt(j) || p.charAt(j) == '?'){
-           if(helper(i-1,j-1,s,p,dp)) return dp[i][j] = true;
+        for (int i = 1; i <=s.length(); i++) {
+            for (int j = 1; j <= p.length(); j++) {
+                if (s.charAt(i - 1) == p.charAt(j - 1) || p.charAt(j - 1) == '?') {
+                    dp[i][j] = dp[i - 1][j - 1];
+                }
+
+                if (p.charAt(j - 1) == '*') {
+                    dp[i][j] = dp[i][j - 1] || dp[i - 1][j];
+                }
+            }
         }
-      
-        if(p.charAt(j) == '*'){
-            if(helper(i,j-1,s,p,dp)) return dp[i][j] = true;
-            if(helper(i-1,j,s,p,dp)) return dp[i][j] = true;
-        }
-       return dp[i][j] =  false;
-    }
-    public boolean isMatch(String s, String p) {
-        Boolean[][] dp = new Boolean[s.length()][p.length()];
-       
-        return helper(s.length()-1,p.length()-1,s,p,dp);
+
+        return dp[s.length()][p.length()];
     }
 }
