@@ -50,7 +50,7 @@
 // they cannot be same so return false
 
 class Solution {
-    
+
     public boolean isMatch(String s, String p) {
         boolean[][] dp = new boolean[s.length() + 1][p.length() + 1];
         dp[0][0] = true;
