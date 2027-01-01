@@ -54,31 +54,47 @@
 //   1*5*8 + .. _ ..
 // see in each case there is no dependcy of left subaaray on right one and so will be vice verse
 
-
-
-
 class Solution {
-    int helper(int i,int j,int[] nums,int[][] dp){
-        if(j<i){
+    int helper(int i, int j, int[] nums, int[][] dp) {
+        if (j < i) {
             return 0;
         }
-        if(dp[i][j] != -1){
+        if (dp[i][j] != -1) {
             return dp[i][j];
         }
-       int max = Integer.MIN_VALUE;
-      for(int k = i;k<=j;k++){
-        int left = i-1>= 0 ? nums[i-1] : 1;
-        int right = j+1<nums.length ? nums[j+1] : 1;
-        int coins = left*nums[k]*right + helper(i,k-1,nums,dp) + helper(k+1,j,nums,dp);
-        max = Math.max(max,coins);
-      }
-      return dp[i][j] =  max;
-    }
-    public int maxCoins(int[] nums) {
-        int[][] dp = new int[nums.length][nums.length];
-        for(int[] x : dp){
-            Arrays.fill(x,-1);
+        int max = Integer.MIN_VALUE;
+        for (int k = i; k <= j; k++) {
+            int left = i - 1 >= 0 ? nums[i - 1] : 1;
+            int right = j + 1 < nums.length ? nums[j + 1] : 1;
+            int coins = left * nums[k] * right + helper(i, k - 1, nums, dp) + helper(k + 1, j, nums, dp);
+            max = Math.max(max, coins);
         }
-        return helper(0,nums.length-1,nums,dp);
+        return dp[i][j] = max;
+    }
+
+    public int maxCoins(int[] nums) {
+        int[][] dp = new int[nums.length + 1][nums.length + 1];
+        // for (int i = 0; i < nums.length; i++) {
+        //     for (int j = 0; j < nums.length; j++) {
+        //         if (j < i)
+        //             dp[i][j] = 0;
+        //     }
+        // } no need as java alredy have zero 
+
+        for (int i = nums.length - 1; i >= 0; i--) {
+            for (int j = i; j < nums.length; j++) {
+                int max = Integer.MIN_VALUE;
+                for (int k = i; k <= j; k++) {
+                    int left = i - 1 >= 0 ? nums[i - 1] : 1;
+                    int right = j + 1 < nums.length ? nums[j + 1] : 1;
+                    int leftDp = k - 1 >= i ? dp[i][k - 1] : 0;// when i == 0 k will become -1;
+                    int rightDp = k + 1 <= j ? dp[k + 1][j] : 0;
+                    int coins = left * nums[k] * right + leftDp + rightDp;
+                    max = Math.max(max, coins);
+                }
+                dp[i][j] = max;
+            }
+        }
+        return dp[0][nums.length - 1];
     }
 }
