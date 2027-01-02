@@ -3,6 +3,8 @@
 // choose  postion(k) where to mke partition but here is a catch i wil only select that k 
 // such that left substrung is palindrome as i need minimum cuts;
 // so since i know left is palindorme i only need to check minimum cut in right substring;
+// can also  be done by 1d dp 
+// when i do partitiong the right hand substing wil always have last index as s.length()-1
 class Solution {
      boolean isPalin(String s, int i, int j) {
     while (i < j) {
