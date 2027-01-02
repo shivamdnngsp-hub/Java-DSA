@@ -1,4 +1,8 @@
-
+// approach-> pre compute all substring wheater they are palidorme or not 
+// now pass whole string in recursion 
+// choose  postion(k) where to mke partition but here is a catch i wil only select that k 
+// such that left substrung is palindrome as i need minimum cuts;
+// so since i know left is palindorme i only need to check minimum cut in right substring;
 class Solution {
      boolean isPalin(String s, int i, int j) {
     while (i < j) {
@@ -12,26 +16,24 @@ class Solution {
 }
 
 
-    int helper(int i, int j, String s, int[][] dp, boolean[][] isPalindrome) {
-        if (i >= j) {
-            return 0;
-        }
-        if (isPalindrome[i][j] == true) {
+    int helper(int i,String s, int[] dp, boolean[][] isPalindrome) {
+      
+        if (isPalindrome[i][s.length()-1] == true) {
            return 0;
         }
 
-        if (dp[i][j] != -1) {
-            return dp[i][j];
+        if (dp[i] != -1) {
+            return dp[i];
         }
         int min = Integer.MAX_VALUE;
-        for (int k = i; k < j; k++) {
+        for (int k = i; k < s.length(); k++) {
             int cuts = Integer.MAX_VALUE;
             if(isPalindrome[i][k] == true){
-               cuts = 1 +  helper(k + 1, j, s, dp, isPalindrome);
+               cuts = 1 +  helper(k + 1, s, dp, isPalindrome);
             }
             min = Math.min(cuts, min);
         }
-        return dp[i][j] = min;
+        return dp[i] = min;
     }
 
     public int minCut(String s) {
@@ -42,11 +44,8 @@ class Solution {
             }
         }
 
-        int[][] dp = new int[s.length()][s.length()];
-        for (int[] x : dp) {
-            Arrays.fill(x, -1);
-        }
-      
-        return helper(0, s.length() - 1, s, dp, isPalindrome);
+        int[] dp = new int[s.length()];
+            Arrays.fill(dp, -1);
+        return helper(0,s, dp, isPalindrome);
     }
 }
