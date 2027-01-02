@@ -27,7 +27,7 @@ class Solution {
         for (int k = i; k < j; k++) {
             int cuts = Integer.MAX_VALUE;
             if(isPalindrome[i][k] == true){
-               cuts = 1 + helper(i, k, s, dp, isPalindrome) + helper(k + 1, j, s, dp, isPalindrome);
+               cuts = 1 +  helper(k + 1, j, s, dp, isPalindrome);
             }
             min = Math.min(cuts, min);
         }
